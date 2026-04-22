@@ -5,7 +5,7 @@ from sqlalchemy import func
 from datetime import datetime, timezone
 
 app = Flask(__name__)
-app.secret_key = 'super_secret_key'  # Needed for flash messages
+app.secret_key = os.environ.get('SECRET_KEY', 'super_secret_key')  # Needed for flash messages
 app.config['SQLALCHEMY_DATABASE_URI'] = os.environ.get('DATABASE_URL', 'sqlite:///diet.db')
 app.config['SQLALCHEMY_TRACK_MODIFICATIONS'] = False
 
