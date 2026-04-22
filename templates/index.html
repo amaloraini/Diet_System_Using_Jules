@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Diet Tracker</h2>
+
+<h3>Today's Totals</h3>
+{% if daily_totals %}
+    <ul>
+        <li><strong>Calories:</strong> {{ daily_totals.total_calories or 0 }} kcal</li>
+        <li><strong>Protein:</strong> {{ daily_totals.total_protein or 0 }} g</li>
+        <li><strong>Carbs:</strong> {{ daily_totals.total_carbs or 0 }} g</li>
+        <li><strong>Fat:</strong> {{ daily_totals.total_fat or 0 }} g</li>
+    </ul>
+{% else %}
+    <p>No meals recorded today.</p>
+{% endif %}
+
+<h3>All Meals</h3>
+{% if meals %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date/Time</th>
+                <th>Name</th>
+                <th>Calories (kcal)</th>
+                <th>Protein (g)</th>
+                <th>Carbs (g)</th>
+                <th>Fat (g)</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for meal in meals %}
+            <tr>
+                <td>{{ meal.date.strftime('%Y-%m-%d %H:%M:%S') }}</td>
+                <td>{{ meal.name }}</td>
+                <td>{{ meal.calories }}</td>
+                <td>{{ meal.protein }}</td>
+                <td>{{ meal.carbs }}</td>
+                <td>{{ meal.fat }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+{% else %}
+    <p>No meals recorded yet.</p>
+{% endif %}
+
+{% endblock %}

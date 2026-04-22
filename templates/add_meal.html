@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Add New Meal</h2>
+<form method="POST">
+    <div style="margin-bottom: 10px;">
+        <label for="name">Meal Name:</label><br>
+        <input type="text" id="name" name="name" required>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label for="calories">Calories (kcal):</label><br>
+        <input type="number" id="calories" name="calories" required>
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label for="protein">Protein (g):</label><br>
+        <input type="number" step="0.1" id="protein" name="protein">
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label for="carbs">Carbs (g):</label><br>
+        <input type="number" step="0.1" id="carbs" name="carbs">
+    </div>
+    <div style="margin-bottom: 10px;">
+        <label for="fat">Fat (g):</label><br>
+        <input type="number" step="0.1" id="fat" name="fat">
+    </div>
+    <button type="submit">Add Meal</button>
+</form>
+{% endblock %}
